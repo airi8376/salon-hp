@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sui Hair Salon | 大人女性のための上質なサロン</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --beige: #f5ede0;
+      --gold: #c9a96e;
+      --dark: #1a1a1a;
+      --gray: #888;
+      --light: #faf7f4;
+    }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+      color: var(--dark);
+      background: var(--light);
+    }
+
+    /* ナビ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 24px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      mix-blend-mode: normal;
+      background: rgba(250,247,244,0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      letter-spacing: 0.2em;
+      color: var(--dark);
+      font-weight: 300;
+    }
+
+    .logo span { color: var(--gold); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--gray);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      transition: color 0.3s;
+    }
+
+    nav ul a:hover { color: var(--gold); }
+
+    .nav-btn {
+      padding: 10px 28px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      transition: all 0.3s;
+    }
+
+    .nav-btn:hover {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    /* ヒーロー */
+    .hero {
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-left {
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 60px 60px;
+    }
+
+    .hero-left-content { color: #fff; }
+
+    .hero-en {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      margin-bottom: 32px;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.7;
+      letter-spacing: 0.05em;
+      margin-bottom: 32px;
+    }
+
+    .hero-left p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 2.2;
+    }
+
+    .hero-right {
+      background: linear-gradient(160deg, #d4b896 0%, #c4956a 50%, #8b6340 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right::after {
+      content: 'SUI';
+      position: absolute;
+      bottom: 40px;
+      right: 40px;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* コンセプト */
+    .concept {
+      padding: 120px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .concept-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .concept h2 {
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 32px;
+      color: var(--dark);
+    }
+
+    .concept p {
+      font-size: 0.9rem;
+      line-height: 2.4;
+      color: var(--gray);
+    }
+
+    .concept-visual {
+      background: linear-gradient(135deg, var(--beige), #e8d5be);
+      border-radius: 4px;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    /* メニュー */
+    .menu {
+      background: var(--dark);
+      padding: 120px 60px;
+    }
+
+    .menu-inner { max-width: 1100px; margin: 0 auto; }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .menu-header .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .menu-header h2 {
+      font-size: 2rem;
+      color: #fff;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+    }
+
+    .menu-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .menu-item {
+      background: #2a2a2a;
+      padding: 48px 40px;
+      transition: background 0.3s;
+    }
+
+    .menu-item:hover { background: #333; }
+
+    .menu-item .num {
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      margin-bottom: 24px;
+    }
+
+    .menu-item h3 {
+      font-size: 1.1rem;
+      color: #fff;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    .menu-item p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 2;
+      margin-bottom: 24px;
+    }
+
+    .menu-item .price {
+      font-size: 1rem;
+      color: var(--gold);
+    }
+
+    /* スタッフ */
+    .staff {
+      padding: 120px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .staff-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .staff-header .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .staff-header h2 {
+      font-size: 2rem;
+      font-weight: 300;
+    }
+
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .staff-card { text-align: center; }
+
+    .staff-avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+
+    .staff-avatar.a { background: linear-gradient(135deg, #e8d5be, #c9a96e); }
+    .staff-avatar.b { background: linear-gradient(135deg, #d4c5b2, #b8956a); }
+    .staff-avatar.c { background: linear-gradient(135deg, #f0e0cc, #d4aa7a); }
+
+    .staff-card .role {
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      margin-bottom: 8px;
+    }
+
+    .staff-card h3 {
+      font-size: 1.1rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .staff-card p {
+      font-size: 0.8rem;
+      color: var(--gray);
+      line-height: 1.9;
+    }
+
+    /* アクセス */
+    .access {
+      background: var(--beige);
+      padding: 120px 60px;
+    }
+
+    .access-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .access-inner .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .access-inner h2 {
+      font-size: 2rem;
+      font-weight: 300;
+      margin-bottom: 60px;
+    }
+
+    .access-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      text-align: left;
+      margin-bottom: 60px;
+    }
+
+    .access-info dt {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 6px;
+      margin-top: 24px;
+    }
+
+    .access-info dd {
+      font-size: 0.9rem;
+      color: var(--dark);
+      line-height: 1.8;
+    }
+
+    .map-box {
+      background: linear-gradient(135deg, #d4c0aa, #c4a882);
+      border-radius: 4px;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      letter-spacing: 0.2em;
+      font-size: 0.9rem;
+    }
+
+    /* 予約CTA */
+    .reserve {
+      padding: 120px 60px;
+      text-align: center;
+    }
+
+    .reserve .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .reserve h2 {
+      font-size: 2rem;
+      font-weight: 300;
+      margin-bottom: 16px;
+    }
+
+    .reserve p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 2;
+      margin-bottom: 48px;
+    }
+
+    .reserve-btn {
+      display: inline-block;
+      padding: 18px 64px;
+      background: var(--gold);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      transition: all 0.3s;
+    }
+
+    .reserve-btn:hover {
+      background: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    /* フッター */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 48px 60px;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+    }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 300px; }
+      .concept { grid-template-columns: 1fr; }
+      .menu-list { grid-template-columns: 1fr; }
+      .staff-grid { grid-template-columns: 1fr; }
+      .access-info { grid-template-columns: 1fr; }
+      nav ul, .nav-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">SUI <span>HAIR</span> SALON</div>
+    <ul>
+      <li><a href="#concept">CONCEPT</a></li>
+      <li><a href="#menu">MENU</a></li>
+      <li><a href="#staff">STAFF</a></li>
+      <li><a href="#access">ACCESS</a></li>
+    </ul>
+    <a href="#reserve" class="nav-btn">RESERVE</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-left-content">
+        <p class="hero-en">SUI HAIR SALON</p>
+        <h1>大人女性のための<br>上質な時間を。</h1>
+        <p>忙しい日々の中に、ふと立ち止まれる場所。<br>
+        丁寧なカウンセリングと確かな技術で、<br>
+        あなたらしい美しさをご提案します。</p>
+      </div>
+    </div>
+    <div class="hero-right">✂️</div>
+  </section>
+
+  <section class="concept" id="concept">
+    <div>
+      <p class="concept-label">CONCEPT</p>
+      <h2>「なりたい自分」に<br>近づく場所</h2>
+      <p>Sui Hair Salonは、一人ひとりの個性と
+      ライフスタイルに寄り添ったヘアスタイルをご提案します。
+      流行を取り入れながらも、その人らしさを引き出す技術と
+      丁寧なコミュニケーションを大切にしています。</p>
+    </div>
+    <div class="concept-visual">💇‍♀️</div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="menu-inner">
+      <div class="menu-header">
+        <p class="label">MENU</p>
+        <h2>メニュー</h2>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <p class="num">01</p>
+          <h3>カット</h3>
+          <p>骨格・髪質・ライフスタイルに合わせた丁寧なカット。ホームケアのアドバイスも行います。</p>
+          <span class="price">¥6,600〜</span>
+        </div>
+        <div class="menu-item">
+          <p class="num">02</p>
+          <h3>カラー</h3>
+          <p>ダメージを最小限に抑えながら、艶やかな発色を実現。グレイカラーも対応しています。</p>
+          <span class="price">¥9,900〜</span>
+        </div>
+        <div class="menu-item">
+          <p class="num">03</p>
+          <h3>トリートメント</h3>
+          <p>髪の内側から補修する集中トリートメント。ダメージ毛・乾燥毛に特におすすめです。</p>
+          <span class="price">¥4,400〜</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="staff" id="staff">
+    <div class="staff-header">
+      <p class="label">STAFF</p>
+      <h2>スタッフ紹介</h2>
+    </div>
+    <div class="staff-grid">
+      <div class="staff-card">
+        <div class="staff-avatar a">👩</div>
+        <p class="role">DIRECTOR</p>
+        <h3>田中 美咲</h3>
+        <p>美容歴15年。骨格に合わせたカットが得意。「似合う」を大切にします。</p>
+      </div>
+      <div class="staff-card">
+        <div class="staff-avatar b">👩‍🦱</div>
+        <p class="role">STYLIST</p>
+        <h3>佐藤 彩</h3>
+        <p>カラーリングのスペシャリスト。外国人風カラーや透明感カラーが人気です。</p>
+      </div>
+      <div class="staff-card">
+        <div class="staff-avatar c">👩‍🦰</div>
+        <p class="role">STYLIST</p>
+        <h3>鈴木 ゆり</h3>
+        <p>柔らかいパーマが得意。ナチュラルスタイルで毎日が楽になるヘアをご提案。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="access" id="access">
+    <div class="access-inner">
+      <p class="label">ACCESS</p>
+      <h2>アクセス</h2>
+      <div class="access-info">
+        <dl>
+          <dt>ADDRESS</dt>
+          <dd>〒000-0000<br>○○県○○市○○町2-5-8<br>○○ビル1F</dd>
+          <dt>TEL</dt>
+          <dd>000-000-0000</dd>
+        </dl>
+        <dl>
+          <dt>OPEN</dt>
+          <dd>平日 10:00〜20:00<br>土日祝 9:00〜19:00</dd>
+          <dt>CLOSE</dt>
+          <dd>毎週月曜日（祝日の場合は翌火曜日）</dd>
+        </dl>
+      </div>
+      <div class="map-box">🗺 MAP</div>
+    </div>
+  </section>
+
+  <section class="reserve" id="reserve">
+    <p class="label">RESERVE</p>
+    <h2>ご予約</h2>
+    <p>ご予約はお電話またはオンラインフォームにて承っております。<br>
+    初めてのご来店も、どうぞお気軽にどうぞ。</p>
+    <a href="#" class="reserve-btn">オンライン予約</a>
+  </section>
+
+  <footer>
+    <p>© 2026 Sui Hair Salon. All Rights Reserved.</p>
+    <p style="margin-top:8px; font-size:0.65rem;">Designed by Sui Design Studio</p>
+  </footer>
+
+</body>
+</html>
